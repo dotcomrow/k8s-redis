@@ -328,7 +328,9 @@ spec:
   selector:
     app: redis
     app.kubernetes.io/name: redis
-    statefulset.kubernetes.io/pod-name: redis-1
+    # The StatefulSet bootstrap declares redis-0 as the primary. Keep the
+    # stable write endpoint aligned with that clean-rebuild contract.
+    statefulset.kubernetes.io/pod-name: redis-0
   ports:
     - name: redis
       port: 6379
